@@ -116,22 +116,24 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         )}
 
-        <Reveal className="mt-12">
-          <div className="border-2 border-border bg-card p-6 shadow-brutal sm:p-8">
-            <h2 className="label-mono text-primary">{copy.outcomeLabel}</h2>
-            {metric && (
-              <p className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                {metric.value}
-                {metric.unit && (
-                  <span className="text-primary">{metric.unit}</span>
-                )}
+        {(metric || project.outcome) && (
+          <Reveal className="mt-12">
+            <div className="border-2 border-border bg-card p-6 shadow-brutal sm:p-8">
+              <h2 className="label-mono text-primary">{copy.outcomeLabel}</h2>
+              {metric && (
+                <p className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+                  {metric.value}
+                  {metric.unit && (
+                    <span className="text-primary">{metric.unit}</span>
+                  )}
+                </p>
+              )}
+              <p className="mt-4 max-w-[62ch] leading-relaxed text-muted-foreground whitespace-pre-line">
+                {project.outcome}
               </p>
-            )}
-            <p className="mt-4 max-w-[62ch] leading-relaxed text-muted-foreground whitespace-pre-line">
-              {project.outcome}
-            </p>
-          </div>
-        </Reveal>
+            </div>
+          </Reveal>
+        )}
 
         <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 border-t-2 border-border pt-8 sm:grid-cols-2">
           <Reveal>

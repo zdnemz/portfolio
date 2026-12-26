@@ -153,16 +153,18 @@ export default async function PrintPage() {
                         {project.summary}
                       </p>
 
-                      <p className="mt-3 text-sm leading-relaxed whitespace-pre-line">
-                        <span className="font-bold">{labels.outcomeLabel}: </span>
-                        {metric && (
-                          <span className="font-mono font-bold">
-                            {metric.value}
-                            {metric.unit}{" "}
-                          </span>
-                        )}
-                        {project.outcome}
-                      </p>
+                      {(metric || project.outcome) && (
+                        <p className="mt-3 text-sm leading-relaxed whitespace-pre-line">
+                          <span className="font-bold">{labels.outcomeLabel}: </span>
+                          {metric && (
+                            <span className="font-mono font-bold">
+                              {metric.value}
+                              {metric.unit}{" "}
+                            </span>
+                          )}
+                          {project.outcome}
+                        </p>
+                      )}
 
                       {project.timeline && (
                         <p className="mt-2 font-mono text-xs">
