@@ -26,7 +26,7 @@ export default function About({ site }: { site?: SiteContent }) {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-7 lg:pt-2">
-            <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
+            <p className="text-lg leading-relaxed text-muted-foreground whitespace-pre-line">
               {copy.bio}
             </p>
           </Reveal>

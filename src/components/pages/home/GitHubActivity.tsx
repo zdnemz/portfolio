@@ -43,8 +43,8 @@ function timeAgo(iso: string): string {
  * limit is spent once per window for the whole site instead of once per
  * visitor.
  *
- * There is no curated fallback: when there is nothing to show, the CMS copy
- * says so rather than presenting invented commits as live activity.
+ * There is no curated fallback: when there is nothing to show, the section
+ * removes itself rather than presenting an error or invented commits.
  */
 export default function GitHubActivity({
   site,
@@ -57,6 +57,7 @@ export default function GitHubActivity({
   if (!site) return null;
   const copy = site.github;
   const list = events ?? [];
+  if (list.length === 0) return null;
 
   return (
     <section id="github" className="section-pad rule-top">
@@ -83,65 +84,57 @@ export default function GitHubActivity({
           )}
         </Reveal>
 
-        {list.length === 0 ? (
-          <Reveal delay={0.05}>
-            <p className="border-t-2 border-border py-10 text-muted-foreground">
-              {copy.emptyMessage}
-            </p>
-          </Reveal>
-        ) : (
-          <Stagger staggerDelay={0.08} className="space-y-3">
-            {list.map((event) => {
-              const config = EVENT_CONFIG[event.type] ?? EVENT_CONFIG.PushEvent;
-              const Icon = config.icon;
-              return (
-                <StaggerItem key={event.id}>
-                  <a
-                    href={event.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 border-2 border-border bg-card p-4 shadow-brutal-sm transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal"
+        <Stagger staggerDelay={0.08} className="space-y-3">
+          {list.map((event) => {
+            const config = EVENT_CONFIG[event.type] ?? EVENT_CONFIG.PushEvent;
+            const Icon = config.icon;
+            return (
+              <StaggerItem key={event.id}>
+                <a
+                  href={event.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 border-2 border-border bg-card p-4 shadow-brutal-sm transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal"
+                >
+                  <span
+                    className={`grid size-10 shrink-0 place-items-center border-2 ${
+                      config.accent
+                        ? "border-border bg-primary text-primary-foreground"
+                        : "border-border bg-foreground text-background"
+                    }`}
                   >
-                    <span
-                      className={`grid size-10 shrink-0 place-items-center border-2 ${
-                        config.accent
-                          ? "border-border bg-primary text-primary-foreground"
-                          : "border-border bg-foreground text-background"
-                      }`}
-                    >
-                      <Icon size={16} strokeWidth={2.5} />
-                    </span>
+                    <Icon size={16} strokeWidth={2.5} />
+                  </span>
 
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline gap-2">
-                        <span className="label-mono text-muted-foreground">
-                          {config.label}
-                        </span>
-                        <span className="truncate font-display text-sm font-bold tracking-tight transition-colors duration-150 group-hover:text-primary">
-                          {event.repo}
-                        </span>
-                      </div>
-                      {event.detail && (
-                        <p className="mt-1 truncate font-mono text-xs text-foreground/70">
-                          {event.detail}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="flex shrink-0 flex-col items-end justify-center gap-1">
-                      <span className="label-mono border-2 border-border bg-background px-1.5 py-0.5 text-foreground">
-                        {event.summary}
-                      </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline gap-2">
                       <span className="label-mono text-muted-foreground">
-                        {timeAgo(event.created_at)}
+                        {config.label}
+                      </span>
+                      <span className="truncate font-display text-sm font-bold tracking-tight transition-colors duration-150 group-hover:text-primary">
+                        {event.repo}
                       </span>
                     </div>
-                  </a>
-                </StaggerItem>
-              );
-            })}
-          </Stagger>
-        )}
+                    {event.detail && (
+                      <p className="mt-1 truncate font-mono text-xs text-foreground/70">
+                        {event.detail}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex shrink-0 flex-col items-end justify-center gap-1">
+                    <span className="label-mono border-2 border-border bg-background px-1.5 py-0.5 text-foreground">
+                      {event.summary}
+                    </span>
+                    <span className="label-mono text-muted-foreground">
+                      {timeAgo(event.created_at)}
+                    </span>
+                  </div>
+                </a>
+              </StaggerItem>
+            );
+          })}
+        </Stagger>
       </Container>
     </section>
   );

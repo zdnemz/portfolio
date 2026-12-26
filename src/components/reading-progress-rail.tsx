@@ -4,7 +4,7 @@ import * as React from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useActiveSection } from "@/hooks/use-active-section";
-import { SECTION_IDS } from "@/lib/section-ids";
+import { OPTIONAL_SECTION_IDS, SECTION_IDS } from "@/lib/section-ids";
 import type { SiteContent } from "@/lib/cms/types";
 
 /**
@@ -33,7 +33,9 @@ export default function ReadingProgressRail({ site }: { site?: SiteContent }) {
   // Endorsements and Activity only render once their data arrives, and drop
   // out entirely when it doesn't. Track which sections are actually mounted
   // so the rail never shows a dot that scrolls nowhere.
-  const [present, setPresent] = React.useState<readonly string[]>(SECTION_IDS);
+  const [present, setPresent] = React.useState<readonly string[]>(() =>
+    SECTION_IDS.filter((id) => !OPTIONAL_SECTION_IDS.includes(id)),
+  );
 
   React.useEffect(() => {
     const sync = () =>

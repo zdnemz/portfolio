@@ -10,7 +10,7 @@ const PROJECT_SORT = ["-featured", "-endDate", "-createdAt"];
 const MAX_PROJECTS = 200;
 
 /**
- * Public read is allowed on `projects`, so `overrideAccess: false` lets the
+ * Public read covers every project that is not archived, so `overrideAccess: false` lets the
  * collection's access rule apply instead of bypassing it. Depth 1 populates
  * `media` so the media helpers receive documents, never bare ids.
  */
@@ -39,6 +39,10 @@ function toDetail(project: Project): ProjectDetail {
     ...toCard(project),
     problem: project.problem ?? "",
     role: project.role ?? "",
+    sections: (project.sections ?? []).map(({ heading, body }) => ({
+      heading,
+      body,
+    })),
     outcome: project.outcome ?? "",
     outcomeMetric:
       metric?.value === null || metric?.value === undefined

@@ -60,7 +60,7 @@ export default async function PrintPage() {
     color: #525252;
   }
 }`}</style>
-      <main className="min-h-[100dvh] bg-white pt-28 pb-16 text-black print:pt-0 print:pb-0">
+      <div className="min-h-[100dvh] bg-white pt-28 pb-16 text-black print:pt-0 print:pb-0">
         <div className="mx-auto max-w-3xl px-6">
           {/* Screen-only toolbar — pt-28 clears the fixed navbar */}
           <div className="mb-8 flex items-center justify-between gap-4 print:hidden">
@@ -145,7 +145,8 @@ export default async function PrintPage() {
                       </p>
                       <h3 className="mt-1 text-xl font-bold">{project.title}</h3>
                       <p className="mt-1 font-mono text-xs text-neutral-600">
-                        {labels.metaClientLabel}: {project.client} ·{" "}
+                        {project.client &&
+                          `${labels.metaClientLabel}: ${project.client} · `}
                         {labels.metaStatusLabel}: {statusLabel(project.status)}
                       </p>
                       <p className="mt-2 text-sm leading-relaxed whitespace-pre-line">
@@ -187,7 +188,7 @@ export default async function PrintPage() {
             <p className="whitespace-pre-line">{copy.footerNote}</p>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

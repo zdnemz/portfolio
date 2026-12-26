@@ -8,14 +8,14 @@ import type { SiteContent } from "@/lib/cms/types";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/** Animated count-up hook — transform-free, rAF-driven, reduced-motion safe. */
+/**
+ * Count-up driven by requestAnimationFrame. Starts at the target so the server
+ * HTML carries the real number, and stays there under reduced motion.
+ */
 function useCountUp(target: number, skip: boolean | null) {
-  const [val, setVal] = React.useState(0);
+  const [val, setVal] = React.useState(target);
   React.useEffect(() => {
-    if (skip) {
-      setVal(target);
-      return;
-    }
+    if (skip) return;
     let raf = 0;
     const start = performance.now();
     const duration = 1400;
@@ -80,7 +80,7 @@ export default function Stats({ site }: { site?: SiteContent }) {
           <span className="label-mono text-primary">{site.stats.eyebrow}</span>
           <span className="label-mono text-background/50">{site.stats.note}</span>
         </Reveal>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {site.stats.items.map((stat, i) => (
             <StatCell key={stat.label} {...stat} index={i} />
           ))}

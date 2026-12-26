@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: PageProps) {
             {copy.backToProjectsLabel}
           </Link>
 
-          <span className="border-2 border-foreground bg-foreground px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-background">
+          <span className="block w-fit border-2 border-foreground bg-foreground px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-background">
             {statusLabel(project.status)}
           </span>
 
@@ -97,6 +97,24 @@ export default async function ProjectPage({ params }: PageProps) {
             </p>
           </Reveal>
         </div>
+
+        {project.sections.length > 0 && (
+          <div className="mt-12 space-y-10 border-t-2 border-border pt-10">
+            {project.sections.map((section) => (
+              <Reveal
+                key={section.heading}
+                className="grid grid-cols-1 gap-x-10 gap-y-3 lg:grid-cols-12"
+              >
+                <h2 className="font-display text-xl font-bold tracking-tight lg:col-span-4">
+                  {section.heading}
+                </h2>
+                <p className="max-w-[62ch] leading-relaxed text-muted-foreground whitespace-pre-line lg:col-span-8">
+                  {section.body}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        )}
 
         <Reveal className="mt-12">
           <div className="border-2 border-border bg-card p-6 shadow-brutal sm:p-8">

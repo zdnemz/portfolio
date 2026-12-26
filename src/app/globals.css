@@ -24,6 +24,7 @@
   --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-space-mono);
   --color-primary: var(--primary);
+  --text-color-primary: var(--primary-text); /* text only; fills keep --primary */
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -59,6 +60,7 @@
   /* The single accent — warm coral-red. Chroma 0.19 (under 0.20 cap, never neon). */
   --primary: oklch(0.642 0.19 32);
   --primary-foreground: oklch(0.16 0.01 60); /* ink on coral */
+  --primary-text: oklch(0.53 0.19 32); /* coral text on paper, 4.5:1 or better */
 
   /* Ink as secondary surface (black buttons/tags) */
   --secondary: oklch(0.16 0.01 60);
@@ -209,11 +211,22 @@
   }
 
   /* Coral highlight box — for emphasised headline words */
+  /* Coral text follows its surface: bright on ink, darker on paper. */
+  .bg-foreground {
+    --primary-text: var(--primary);
+  }
+  .bg-background,
+  .bg-card {
+    --primary-text: oklch(0.53 0.19 32);
+  }
+
   .hl-coral {
     @apply bg-primary text-primary-foreground;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
     padding-inline: 0.12em;
+    /* Wrapped lines: keep one line's background off the letters above it. */
+    line-height: 1.2;
   }
 
   /* Diagonal stripe pattern — for accents / empty states */

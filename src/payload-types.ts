@@ -162,6 +162,13 @@ export interface Project {
   summary?: string | null;
   problem?: string | null;
   role?: string | null;
+  sections?:
+    | {
+        heading: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
   outcome?: string | null;
   outcomeMetric?: {
     value?: number | null;
@@ -335,6 +342,13 @@ export interface ProjectsSelect<T extends boolean = true> {
   summary?: T;
   problem?: T;
   role?: T;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        id?: T;
+      };
   outcome?: T;
   outcomeMetric?:
     | T

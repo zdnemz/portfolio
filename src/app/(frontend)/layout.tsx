@@ -34,7 +34,7 @@ const spaceMono = Space_Mono({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL || "https://zdnemz.vercel.app";
+  process.env.NEXT_PUBLIC_SERVER_URL || "https://zidanemz.tech";
 
 /** Metadata and the layout body share one CMS read per request. */
 const loadSite = cache(getSite);

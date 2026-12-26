@@ -4,7 +4,7 @@ import * as React from "react";
 import { Command } from "cmdk";
 import { useRouter, usePathname } from "next/navigation";
 import { Search, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
-import { SECTION_IDS } from "@/lib/section-ids";
+import { OPTIONAL_SECTION_IDS, SECTION_IDS } from "@/lib/section-ids";
 import type { ProjectCard, SiteContent } from "@/lib/cms/types";
 
 /**
@@ -71,7 +71,9 @@ export default function CommandPalette({
       }
     };
 
-    const sections = SECTION_IDS.map((id): CmdItem => {
+    const sections = SECTION_IDS.filter(
+      (id) => !OPTIONAL_SECTION_IDS.includes(id),
+    ).map((id): CmdItem => {
       const navItem = site.nav.items.find((item) => item.href === `#${id}`);
       return {
         id: `nav-${id}`,

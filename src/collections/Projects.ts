@@ -1,7 +1,9 @@
 import type { Access, CollectionConfig } from "payload";
 
 const loggedIn: Access = ({ req }) => Boolean(req.user);
-const anyone: Access = () => true;
+/** Archived projects stay in the CMS but are never public, on any route or API. */
+const publishedOnly: Access = ({ req }) =>
+  req.user ? true : { status: { not_equals: "archived" } };
 
 export const Projects: CollectionConfig = {
   slug: "projects",
@@ -10,7 +12,7 @@ export const Projects: CollectionConfig = {
     defaultColumns: ["title", "status", "featured", "updatedAt"],
   },
   access: {
-    read: anyone,
+    read: publishedOnly,
     create: loggedIn,
     update: loggedIn,
     delete: loggedIn,
@@ -21,6 +23,15 @@ export const Projects: CollectionConfig = {
     { name: "summary", type: "textarea" },
     { name: "problem", type: "textarea" },
     { name: "role", type: "textarea" },
+    {
+      // Case-study body between the role and the outcome, in display order.
+      name: "sections",
+      type: "array",
+      fields: [
+        { name: "heading", type: "text", required: true },
+        { name: "body", type: "textarea", required: true },
+      ],
+    },
     { name: "outcome", type: "textarea" },
     {
       name: "outcomeMetric",

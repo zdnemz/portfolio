@@ -92,16 +92,21 @@ export default function Now({ site }: { site?: SiteContent }) {
           </div>
 
           {/* Pager dots */}
-          <div className="flex items-center gap-1.5" aria-hidden>
+          <div className="flex items-center">
             {items.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setIdx(i)}
                 aria-label={`Show: ${items[i].label}`}
-                className={`size-2 transition-colors duration-150 ${
-                  i === idx ? "bg-primary" : "bg-border hover:bg-foreground"
-                }`}
-              />
+                aria-current={i === idx}
+                className="group/dot -my-2 grid size-6 place-items-center"
+              >
+                <span
+                  className={`size-2 transition-colors duration-150 ${
+                    i === idx ? "bg-primary" : "bg-border group-hover/dot:bg-foreground"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </motion.div>

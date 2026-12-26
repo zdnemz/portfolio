@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SERVER_URL || "https://zdnemz.vercel.app",
+      process.env.NEXT_PUBLIC_SERVER_URL || "https://zidanemz.tech",
     ),
     title,
     description,
@@ -38,7 +38,7 @@ export default async function ProjectsPage() {
   const copy = site.projectPage;
 
   return (
-    <main className="min-h-[100dvh] pt-32 pb-24">
+    <div className="min-h-[100dvh] pt-32 pb-24">
       <Container>
         <Reveal className="mb-16">
           <Link
@@ -84,6 +84,6 @@ export default async function ProjectsPage() {
           )}
         </section>
       </Container>
-    </main>
+    </div>
   );
 }

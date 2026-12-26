@@ -55,6 +55,7 @@ export type ProjectCard = {
 export type ProjectDetail = ProjectCard & {
   problem: string;
   role: string;
+  sections: { heading: string; body: string }[];
   outcome: string;
   outcomeMetric: { value: number; unit: string } | null;
   timeline: string;

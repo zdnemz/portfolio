@@ -25,7 +25,7 @@ export default buildConfig({
     },
   },
   serverURL:
-    process.env.NEXT_PUBLIC_SERVER_URL || "https://zdnemz.vercel.app",
+    process.env.NEXT_PUBLIC_SERVER_URL || "https://zidanemz.tech",
   collections: [Users, Projects, Media, ContactSubmissions],
   globals: [Site],
   typescript: {

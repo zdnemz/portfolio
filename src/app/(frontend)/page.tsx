@@ -43,9 +43,9 @@ export default async function HomePage() {
       <Hero site={site} />
       <Stats site={site} />
       <Projects site={site} projects={projects} />
-      <Services site={site} />
       <Process site={site} />
       <About site={site} />
+      <Services site={site} />
       <Testimonials site={site} />
       <GitHubActivity site={site} events={events} />
       <Faq site={site} />

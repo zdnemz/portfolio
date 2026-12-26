@@ -63,6 +63,8 @@ function ProjectRow({
                 src={cover.url}
                 alt={cover.alt || project.title}
                 fill
+                // CMS media lives on a CDN host the image optimizer refuses (400).
+                unoptimized
                 sizes="(max-width: 768px) 90vw, 40vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               />

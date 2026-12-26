@@ -43,7 +43,7 @@ Configure these in `.env.local`:
 | --- | --- | --- |
 | `DATABASE_URI` | Yes | Postgres connection string. Local value is in `.env.example`: `postgresql://postgres:postgres@localhost:5432/portfolio`. |
 | `PAYLOAD_SECRET` | Yes | Payload encryption secret. Generate with `openssl rand -base64 32`. The value in `.env.example` is dev-only. |
-| `NEXT_PUBLIC_SERVER_URL` | No | Public site URL used for absolute links/metadata. Defaults to `https://zdnemz.vercel.app`. |
+| `NEXT_PUBLIC_SERVER_URL` | No | Public site URL used for absolute links/metadata. Defaults to `https://zidanemz.tech`. |
 | `S3_BUCKET` | No | S3-compatible bucket for media uploads. Setting it activates the S3 adapter; with no S3 vars set, uploads stay on local disk. |
 | `S3_REGION` | No | Bucket region (e.g. `us-east-1` for AWS S3, `auto` for R2). Required when S3 is enabled. |
 | `S3_ACCESS_KEY_ID` | No | Access key ID with read/write access to the bucket. Required when S3 is enabled. |
@@ -70,8 +70,8 @@ Where to edit what:
 
 - **Site** (global) — every section's copy, labels, navigation, footer, SEO, FAQ, services,
   process, and stats.
-- **Projects** — case studies: problem, role, outcome + metric, timeline, media, and links.
-  Slugs drive `/projects/<slug>`.
+- **Projects** — case studies: problem, role, sections, outcome + metric, timeline, media, and links.
+  Slugs drive `/projects/<slug>`. Projects with status **Archived** are hidden from the public site and API.
 - **Media** — images. With S3 configured, uploads go to the bucket; otherwise use external URLs in production (Vercel's filesystem is read-only).
 - **Contact Submissions** — messages sent from the contact form.
 
