@@ -11,6 +11,8 @@ import { Container } from "@/components/container";
 import ProjectGallery from "@/components/projects/project-gallery";
 import { Reveal } from "@/components/ui/motion-wrapper";
 
+const VIDEO_FILE = /\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i;
+
 // Content is edited in the CMS, so a case study is never frozen at build time.
 export const dynamic = "force-dynamic";
 
@@ -31,9 +33,37 @@ export async function generateMetadata({
 
   if (!project) return { title: "Project not found" };
 
+  const site = await getSite();
+  const title = project.title;
+  const description = project.summary.slice(0, 160);
+  const url = `/projects/${project.slug}`;
+
+  // Link previews need a still image, so videos in the gallery are skipped.
+  const cover = project.media.find((item) => !VIDEO_FILE.test(item.url));
+  const image = cover
+    ? { url: cover.url, alt: cover.alt || title }
+    : { url: site.seo.ogImageUrl || "/api/og", alt: site.identity.name };
+
+  // `openGraph` replaces the layout's object as a whole. Without its own
+  // `url`, a project page would point crawlers back to the home page.
   return {
-    title: project.title,
-    description: project.summary.slice(0, 160),
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: site.identity.name,
+      images: [image],
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
 
