@@ -1,8 +1,10 @@
 import type { CollectionConfig } from "payload";
+import { notifyContact } from "./hooks/notify-contact";
 
 export const ContactSubmissions: CollectionConfig = {
   slug: "contact-submissions",
   timestamps: true,
+  hooks: { afterChange: [notifyContact] },
   access: {
     // The public contact form posts here.
     create: () => true,
